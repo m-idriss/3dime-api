@@ -8,6 +8,7 @@ on:
       - ".github/workflows/api-ci.yml"
       - "pom.xml"
       - "src/**"
+      - "scripts/smoke-packaged-api.py"
       - "scripts/verify-security-applicability.py"
       - "scripts/test_security_applicability.py"
       - "dependency-check-suppressions.xml"
@@ -49,6 +50,9 @@ jobs:
 
       - name: Verify versioned OpenAPI contract
         run: diff -u contracts/openapi-v1.json target/openapi/openapi.json
+
+      - name: Smoke-test the packaged API
+        run: python3 scripts/smoke-packaged-api.py target/3dime-api-runner.jar
 
       - name: Capture first package manifest
         run: |
