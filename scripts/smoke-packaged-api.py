@@ -1,6 +1,7 @@
 """Start the packaged API on loopback and exercise credential-free routes."""
 import json
 import os
+import secrets
 from pathlib import Path
 import socket
 import subprocess
@@ -31,7 +32,15 @@ def smoke(jar):
     log = jar.parent / "packaged-api-smoke.log"
     # Start with a minimal environment: no provider credentials or .env file.
     env = {key: os.environ[key] for key in ("PATH", "JAVA_HOME") if key in os.environ}
-    env.update(NOTION_TOKEN="smoke-test-only", NOTION_TRACKING_DB_ID="smoke-test-only")
+    env.update(
+        GEMINI_MODEL="smoke-test-only",
+        GEMINI_BASE_MESSAGE="smoke-test-only",
+        GEMINI_SYSTEM_PROMPT="smoke-test-only",
+        NOTION_TOKEN="smoke-test-only",
+        NOTION_TRACKING_DB_ID="smoke-test-only",
+        ADMIN_PASSWORD_HASH=secrets.token_hex(16),
+        AUTH_SESSION_ENCRYPTION_KEY=secrets.token_urlsafe(32),
+    )
     with log.open("w", encoding="utf-8") as output:
         server = subprocess.Popen(
             [
