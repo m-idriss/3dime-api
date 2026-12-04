@@ -11,7 +11,17 @@ The job uses Java 21 and runs:
 mvn -B -ntp clean verify
 ```
 
-It then rebuilds the application package and compares the sorted entry manifest for
+Before rebuilding, the job starts the packaged JVM JAR on loopback. The smoke check verifies
+liveness, the public converter plans, and that quota lookup requires authentication. It uses
+synthetic configuration and does not check the availability of external providers. Unlike the
+in-process Quarkus tests run by Surefire, this explicitly exercises the packaged artifact.
+Run it locally after packaging:
+
+```bash
+python3 scripts/smoke-packaged-api.py target/3dime-api-runner.jar
+```
+
+The job then rebuilds the application package and compares the sorted entry manifest for
 `target/3dime-api-runner.jar`:
 
 ```bash

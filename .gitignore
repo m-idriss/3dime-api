@@ -38,4 +38,6 @@ Thumbs.db
 
 # env
 .env
+.env.*
+!.env.example
 .claude
