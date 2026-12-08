@@ -13,8 +13,12 @@ RUN mvn clean package -DskipTests
 # Runtime stage
 FROM eclipse-temurin:21-jre-alpine
 
-# Apply the published Brotli security patch in the existing runtime image family.
-RUN apk add --no-cache --upgrade 'brotli-libs>=1.2.1-r0'
+# Require patched Alpine runtime packages, even if the base image is stale.
+RUN apk add --no-cache --upgrade \
+    'brotli-libs>=1.2.1-r0' \
+    'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32' \
+    'openssl>=3.5.10-r0' 'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0' \
+    'libexpat>=2.11.0-r0' 'zlib>=1.4-r0'
 
 WORKDIR /app
 
